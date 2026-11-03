@@ -14,7 +14,7 @@ data = PackedVector3Array(9.6075, 0, 6.5025, -9.6075, 0, 6.5025, 9.6075, 0, -6.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4124088, 2.4818425)
 
 [node name="X Bot" parent="." unique_id=1392617204 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5460534, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9914784, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=956834726]
 mesh = SubResource("PlaneMesh_g4v7s")
