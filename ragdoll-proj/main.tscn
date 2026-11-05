@@ -1,20 +1,20 @@
 [gd_scene format=3 uid="uid://cct4ocdk0sdte"]
 
-[ext_resource type="PackedScene" uid="uid://cgaqxvt34a3wt" path="res://x_bot.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="1_ig7tw"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 size = Vector2(19.215, 13.005)
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ig7tw"]
-data = PackedVector3Array(9.6075, 0, 6.5025, -9.6075, 0, 6.5025, 9.6075, 0, -6.5025, -9.6075, 0, 6.5025, -9.6075, 0, -6.5025, 9.6075, 0, -6.5025)
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(19.255219, 1, 12.97641)
 
 [node name="Node3D" type="Node3D" unique_id=505615292]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1127699234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4124088, 2.4818425)
 
-[node name="X Bot" parent="." unique_id=1392617204 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9914784, 0)
+[node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017756224, 0.66674364, -0.062496424)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=956834726]
 mesh = SubResource("PlaneMesh_g4v7s")
@@ -22,7 +22,8 @@ mesh = SubResource("PlaneMesh_g4v7s")
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=787843831]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1554060937]
-shape = SubResource("ConcavePolygonShape3D_ig7tw")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018630981, -0.4956681, -0.0051116943)
+shape = SubResource("BoxShape3D_ig7tw")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
 transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)
