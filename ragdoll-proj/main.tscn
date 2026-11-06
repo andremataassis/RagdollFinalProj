@@ -14,7 +14,7 @@ size = Vector3(19.255219, 1, 12.97641)
 transform = Transform3D(1, 0, 0, 0, 0.9339567, 0.3573862, 0, -0.3573862, 0.9339567, -1.0885779, 1.7222803, 1.2697134)
 
 [node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.99999994, 0, 0, 0, 1.0000001, 0, 0, 0, 0.99999976, -0.7543411, 0.7870394, -0.666814)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -0.7543411, 0.7870394, -0.666814)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=956834726]
 mesh = SubResource("PlaneMesh_g4v7s")
