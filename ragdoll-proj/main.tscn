@@ -23,6 +23,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9339567, 0.3573862, 0, -0.3573862, 0.93395
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1847429409]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -0.754, 3.078454, -0.667)
+mass = 29.698
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=500669654]
 shape = SubResource("SphereShape3D_g4v7s")
