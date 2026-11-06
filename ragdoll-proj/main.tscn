@@ -2,13 +2,28 @@
 
 [ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="1_ig7tw"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(15, 2, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(15, 15)
+
 [node name="Node3D" type="Node3D" unique_id=505615292]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1127699234]
 transform = Transform3D(1, 0, 0, 0, 0.9339567, 0.3573862, 0, -0.3573862, 0.9339567, -1.0885779, 1.7222803, 1.2697134)
 
 [node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -0.7543411, 0.7870394, -0.666814)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -0.754, 0, -0.667)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
 transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=96806582]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=716638685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1085185127]
+mesh = SubResource("PlaneMesh_g4v7s")
