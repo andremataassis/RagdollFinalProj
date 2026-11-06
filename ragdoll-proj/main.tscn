@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://cct4ocdk0sdte"]
 
 [ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://e78vncbmspb3" path="res://test.tscn" id="2_0xm2m"]
 
 [node name="Node3D" type="Node3D" unique_id=505615292]
 
@@ -13,6 +12,3 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.149535
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
 transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)
-
-[node name="X Bot2" parent="." unique_id=1705901846 instance=ExtResource("2_0xm2m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7581297, 0.84615946, -1.1619291)
