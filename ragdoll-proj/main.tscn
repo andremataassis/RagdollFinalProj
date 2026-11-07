@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cct4ocdk0sdte"]
 
+[ext_resource type="Script" uid="uid://wcp83wpmvmx1" path="res://grab_objects.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="1_ig7tw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
@@ -20,6 +21,7 @@ size = Vector2(15, 15)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1127699234]
 transform = Transform3D(1, 0, 0, 0, 0.9339567, 0.3573862, 0, -0.3573862, 0.9339567, -1.0885779, 1.7222803, 1.2697134)
+script = ExtResource("1_0xm2m")
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1847429409]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -0.754, 3.078454, -0.667)
@@ -37,7 +39,7 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.149535
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
 transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=96806582]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=96806582 groups=["not_grabbable"]]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=716638685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)

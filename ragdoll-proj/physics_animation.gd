@@ -55,21 +55,15 @@ func match_anim(delta: float):
 		
 		var position_difference: Vector3 = target_transform.origin - current_transform.origin
 		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
-		
-		if b.name == "right_hand8":
-			print(str(current_transform.origin) + " mapping to " + str(target_transform.origin))
 			
 		if position_difference.length_squared() > 1:
-			my_skeleton.set_bone_pose_position(b.get_bone_id(), target_transform.origin)
+			b.global_position = target_transform.origin
 			b.linear_velocity = Vector3.ZERO
 			b.angular_velocity = Vector3.ZERO
 		else:
-			var force: Vector3 = hookes_law(position_difference, b.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+			var force: Vector3 = Tools.hookes_law(position_difference, b.linear_velocity, linear_spring_stiffness, linear_spring_damping)
 			force = force.limit_length(9999)
 			b.linear_velocity += force * delta
-			var torque = hookes_law(rotation_difference.get_euler(), b.angular_velocity, angular_spring_stiffness, angular_spring_damping)
+			var torque = Tools.hookes_law(rotation_difference.get_euler(), b.angular_velocity, angular_spring_stiffness, angular_spring_damping)
 			torque = torque.limit_length(9999)
 			b.angular_velocity += torque * delta
-
-func hookes_law(displacement: Vector3, current_velocity: Vector3, stiffness: float, damping: float) -> Vector3:
-	return (stiffness * displacement) - (damping * current_velocity)
