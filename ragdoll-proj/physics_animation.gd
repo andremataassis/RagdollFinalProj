@@ -20,17 +20,23 @@ var physics_bones : Array[PhysicalBone3D]
 @export var feet : Array[PhysicalBone3D]
 @export var pull_force = 200
 
+@export_group("Debug")
+@export var specific_bone_mode : bool = false
+@export var bones : Array[PhysicalBone3D]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	physical_bones_start_simulation()
 	for child in get_children():
 		if child is PhysicalBone3D:
 			child.gravity_scale = 1
 			child.linear_damp = 0
 			physics_bones.append(child)
-	print("Bones:" + str(physics_bones.size()))
 	
-	physical_bones_start_simulation()
+	if specific_bone_mode:
+		physical_bones_start_simulation(bones.map(func(b): return b.bone_name))
+		print(bones.size())
+	else:
+		physical_bones_start_simulation()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
