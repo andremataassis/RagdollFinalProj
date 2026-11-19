@@ -28,7 +28,7 @@ var physics_bones : Array[PhysicalBone3D]
 func _ready() -> void:
 	for child in get_children():
 		if child is PhysicalBone3D:
-			child.gravity_scale = 1
+			child.gravity_scale = 0
 			child.linear_damp = 0
 			physics_bones.append(child)
 	

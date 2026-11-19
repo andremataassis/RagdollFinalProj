@@ -34,7 +34,7 @@ shape = SubResource("SphereShape3D_g4v7s")
 mesh = SubResource("SphereMesh_g4v7s")
 
 [node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(0.045362953, 0, 0.99897045, 0, 1.0000001, 0, -0.99897075, 0, 0.04536294, -0.754, 0, -0.667)
+transform = Transform3D(0.9989707, 0, -0.045362983, 0, 1.0000001, 0, 0.045362994, 0, 0.9989704, -0.754, 0, -0.667)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
 transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)
