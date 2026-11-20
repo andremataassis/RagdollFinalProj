@@ -24,6 +24,10 @@ var physics_bones : Array[PhysicalBone3D]
 @export var specific_bone_mode : bool = false
 @export var bones : Array[PhysicalBone3D]
 
+@export_group("Soft Limits")
+@export var softlimit_stiffness : float = 4.5
+@export var softlimit_damping : float = 0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for child in get_children():
@@ -31,6 +35,10 @@ func _ready() -> void:
 			child.gravity_scale = 0
 			child.linear_damp = 0
 			physics_bones.append(child)
+			for axis in ["x", "y", "z"]:
+				if child.get("joint_constraints/" + axis + "/angular_limit_enabled") == true:
+					child.set("joint_constraints/" + axis + "/angular_spring_stiffness", softlimit_stiffness)
+					child.set("joint_constraints/" + axis + "/angular_spring_damping", softlimit_stiffness)
 	
 	if specific_bone_mode:
 		physical_bones_start_simulation(bones.map(func(b): return b.bone_name))
