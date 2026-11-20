@@ -17,6 +17,12 @@ size = Vector3(15, 2, 15)
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 size = Vector2(15, 15)
 
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(3.0761719, 1, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0xm2m"]
+points = PackedVector3Array(-1.4881089, -0.5, -0.5, 1.5381, 0.4929748, 0.4929748, 1.4881089, 0.47657144, -0.5, -1.5381, 0.4929748, 0.4929748, 1.4881089, -0.5, 0.47657144, -1.4881089, -0.5, 0.47657144, -1.4881089, 0.47657144, -0.5, 1.4881089, -0.5, -0.5)
+
 [node name="Node3D" type="Node3D" unique_id=505615292]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1127699234]
@@ -47,3 +53,21 @@ shape = SubResource("BoxShape3D_ig7tw")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1085185127]
 mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=69332007 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0059538, 0.49483013, -2.8716094)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1057588038]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1079691123]
+shape = SubResource("ConvexPolygonShape3D_0xm2m")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=580642027 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0059538, 0.06881547, -1.9010386)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=500999689]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=1844135341]
+shape = SubResource("ConvexPolygonShape3D_0xm2m")
