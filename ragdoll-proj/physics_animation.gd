@@ -14,6 +14,8 @@ extends PhysicalBoneSimulator3D
 @export var angular_spring_damping: float = 20
 var physics_bones : Array[PhysicalBone3D]
 
+@export var knockout_point : float = 0.8
+
 @export_group("Force-Based Active Ragdoll")
 @export var force_based_on : bool = true
 @export var head_bone : PhysicalBone3D
@@ -65,12 +67,14 @@ func match_anim(delta: float):
 		#Fun fact! "get_bone_global_pose" is a terrible name because the transform it returns is NOT global, it is relative to its skeleton!
 		#for this reason we must tranform it to global space
 		var target_transform: Transform3D = target_skeleton.global_transform * target_skeleton.get_bone_global_pose(b.get_bone_id())
-		var current_transform: Transform3D = my_skeleton.get_bone_global_pose(b.get_bone_id())
+		var current_transform: Transform3D = b.global_transform
 		
 		var position_difference: Vector3 = target_transform.origin - current_transform.origin
 		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
-			
-		if position_difference.length_squared() > 1:
+		
+		if position_difference.length_squared() > knockout_point:
+			match_animation_on = false
+		if position_difference.length_squared() > knockout_point + 0.1:
 			b.global_position = target_transform.origin
 			b.linear_velocity = Vector3.ZERO
 			b.angular_velocity = Vector3.ZERO
@@ -81,3 +85,28 @@ func match_anim(delta: float):
 			var torque = Tools.hookes_law(rotation_difference.get_euler(), b.angular_velocity, angular_spring_stiffness, angular_spring_damping)
 			torque = torque.limit_length(9999)
 			b.angular_velocity += torque * delta
+			
+func draw_debug_line(pos1: Vector3, pos2: Vector3, ms : float = 0.0):
+	var mesh_instance := MeshInstance3D.new()
+	var immediate_mesh := ImmediateMesh.new()
+	var material := ORMMaterial3D.new()
+	
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = Color.RED
+	
+	mesh_instance.mesh = immediate_mesh
+	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	
+	immediate_mesh.surface_begin(Mesh.PRIMITIVE_LINES, material)
+	immediate_mesh.surface_add_vertex(pos1)
+	immediate_mesh.surface_add_vertex(pos2)
+	immediate_mesh.surface_end()
+	
+	get_tree().get_root().add_child(mesh_instance)
+	
+	if ms > 0.0:
+		await get_tree().create_timer(ms / 1000.0).timeout
+		mesh_instance.queue_free()
+	else:
+		await get_tree().process_frame
+		mesh_instance.queue_free()
