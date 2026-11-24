@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://k8sim5gvj3l"]
+
+[ext_resource type="PackedScene" uid="uid://b2embruwss1hy" path="res://X Bot.fbx" id="1_u41hi"]
+[ext_resource type="Script" uid="uid://2bb4hu1dsc6i" path="res://procanimation.gd" id="2_vqx47"]
+
+[node name="X Bot" unique_id=820692954 node_paths=PackedStringArray("rightRaycast", "leftRaycast", "rightLeg", "leftLeg") instance=ExtResource("1_u41hi")]
+script = ExtResource("2_vqx47")
+rightRaycast = NodePath("rightRaycast")
+leftRaycast = NodePath("leftRaycast")
+rightLeg = NodePath("right_leg_marker")
+leftLeg = NodePath("left_leg_marker")
+
+[node name="RLTwoBoneIK3D" type="TwoBoneIK3D" parent="Skeleton3D" parent_id_path=PackedInt32Array(790206515) index="2" unique_id=411000395]
+setting_count = 1
+settings/0/target_node = NodePath("../../right_leg_marker")
+settings/0/pole_node = NodePath("../../right_leg_pole")
+settings/0/root_bone_name = "mixamorig_RightUpLeg"
+settings/0/root_bone = 55
+settings/0/middle_bone_name = "mixamorig_RightLeg"
+settings/0/middle_bone = 56
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "mixamorig_RightToe_End"
+settings/0/end_bone = 59
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="LLTwoBoneIK3D" type="TwoBoneIK3D" parent="Skeleton3D" parent_id_path=PackedInt32Array(790206515) index="3" unique_id=1543140814]
+setting_count = 1
+settings/0/target_node = NodePath("../../left_leg_marker")
+settings/0/pole_node = NodePath("../../left_leg_pole")
+settings/0/root_bone_name = "mixamorig_LeftUpLeg"
+settings/0/root_bone = 60
+settings/0/middle_bone_name = "mixamorig_LeftLeg"
+settings/0/middle_bone = 61
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "mixamorig_LeftToe_End"
+settings/0/end_bone = 64
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="right_leg_marker" type="Marker3D" parent="." index="1" unique_id=480436650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.080768764, 0, 0.23345871)
+
+[node name="right_leg_pole" type="Marker3D" parent="." index="2" unique_id=23255521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23432623, 0.54883724, 0.5065703)
+
+[node name="left_leg_marker" type="Marker3D" parent="." index="3" unique_id=539836841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08648348, 0, 0.22660986)
+
+[node name="left_leg_pole" type="Marker3D" parent="." index="4" unique_id=189034572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.234, 0.549, 0.507)
+
+[node name="rightRaycast" type="RayCast3D" parent="." index="5" unique_id=1224382540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1254824, 0.9179682, 0.23183572)
+target_position = Vector3(0, -1.1, 0)
+debug_shape_custom_color = Color(1, 0, 0, 1)
+
+[node name="leftRaycast" type="RayCast3D" parent="." index="6" unique_id=234289197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.918, 0.23183572)
+target_position = Vector3(0, -1.1, 0)
+debug_shape_custom_color = Color(1, 0, 0, 1)
