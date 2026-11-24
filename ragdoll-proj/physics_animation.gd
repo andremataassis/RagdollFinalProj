@@ -1,6 +1,5 @@
-extends PhysicalBoneSimulator3D
-@onready var physical_bone_simulator_3d: PhysicalBoneSimulator3D = $PhysicalBoneSimulator3D
-
+extends Node3D
+@export var physical_bone_simulator_3d: PhysicalBoneSimulator3D
 
 @export_group("Match Animation Active Ragdoll")
 @export var match_animation_on : bool = false
@@ -32,7 +31,7 @@ var physics_bones : Array[PhysicalBone3D]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for child in get_children():
+	for child in physical_bone_simulator_3d.get_children():
 		if child is PhysicalBone3D:
 			child.gravity_scale = 1
 			child.linear_damp = 0
@@ -43,10 +42,10 @@ func _ready() -> void:
 					child.set("joint_constraints/" + axis + "/angular_spring_damping", softlimit_stiffness)
 	
 	if specific_bone_mode:
-		physical_bones_start_simulation(bones.map(func(b): return b.bone_name))
+		physical_bone_simulator_3d.physical_bones_start_simulation(bones.map(func(b): return b.bone_name))
 		print(bones.size())
 	else:
-		physical_bones_start_simulation()
+		physical_bone_simulator_3d.physical_bones_start_simulation()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
