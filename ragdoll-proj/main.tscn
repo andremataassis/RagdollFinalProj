@@ -500,7 +500,6 @@ transform = Transform3D(0.99897075, 0, -0.045362983, 0, 1, 0, 0.045362994, 0, 0.
 target_skeleton = NodePath("../CharacterBody3D/X Bot/Skeleton3D")
 linear_spring_stiffness = 500.0
 linear_spring_damping = 50.0
-knockout_point = 2.0
 force_based_on = false
 softlimit_stiffness = 5.0
 softlimit_damping = 3.0

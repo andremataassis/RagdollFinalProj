@@ -13,8 +13,6 @@ extends Node3D
 @export var angular_spring_damping: float = 20
 var physics_bones : Array[PhysicalBone3D]
 
-@export var knockout_point : float = 0.8
-
 @export_group("Force-Based Active Ragdoll")
 @export var force_based_on : bool = true
 @export var head_bone : PhysicalBone3D
@@ -28,6 +26,8 @@ var center_of_mass : Vector3 = Vector3.ZERO
 @export var target_visual : Node3D
 @export var chest_bone : PhysicalBone3D
 @export var waist_bone : PhysicalBone3D
+@export var knockout_point : float = 0.5
+var ko_d : bool = false
 
 @export_group("Debug")
 @export var specific_bone_mode : bool = false
@@ -58,6 +58,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_key_pressed(KEY_C): ko_d = false
 	pass
 
 func _physics_process(delta: float) -> void:
@@ -69,14 +70,23 @@ func _physics_process(delta: float) -> void:
 	
 
 func proc_gen(delta: float):
+	if ko_d: return
 	var feet_center : Vector3 = Vector3.ZERO
 	for foot in feet:
 		feet_center += foot.global_position
 	feet_center = feet_center /2
-	var target_pos = Vector3(0, 1.2, 0) + Vector3(feet_center.x, 0, feet_center.z)
+	var target_pos = Vector3(0, 1.3, 0) + Vector3(feet_center.x, 0, feet_center.z)
 	target_visual.global_position = target_pos
-	var force = Tools.hookes_law(target_pos - center_of_mass, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+	check_for_ko(target_pos)
+	var displacement = target_pos - center_of_mass
+	var force = Tools.hookes_law(displacement, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
 	chest_bone.linear_velocity += force * delta
+
+func check_for_ko(target_pos: Vector3):
+	var displacement = target_pos - center_of_mass
+	if displacement.length_squared() > knockout_point:
+		print("knocked out!")
+		ko_d = true
 
 func force_based(delta: float):
 	head_bone.linear_velocity += Vector3.UP * pull_force * delta
@@ -104,9 +114,7 @@ func match_anim(delta: float):
 		var position_difference: Vector3 = target_transform.origin - current_transform.origin
 		var rotation_difference: Basis = target_transform.basis * current_transform.basis.inverse()
 		
-		if position_difference.length_squared() > knockout_point:
-			match_animation_on = false
-		if position_difference.length_squared() > knockout_point + 0.1:
+		if position_difference.length_squared() > 1.5:
 			b.global_position = target_transform.origin
 			b.linear_velocity = Vector3.ZERO
 			b.angular_velocity = Vector3.ZERO
