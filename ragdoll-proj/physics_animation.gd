@@ -21,6 +21,14 @@ var physics_bones : Array[PhysicalBone3D]
 @export var feet : Array[PhysicalBone3D]
 @export var pull_force = 200
 
+@export_group("Procedural Animation")
+@export var proc_gen_on : bool = true
+var center_of_mass : Vector3 = Vector3.ZERO
+@export var com_visual : Node3D
+@export var target_visual : Node3D
+@export var chest_bone : PhysicalBone3D
+@export var waist_bone : PhysicalBone3D
+
 @export_group("Debug")
 @export var specific_bone_mode : bool = false
 @export var bones : Array[PhysicalBone3D]
@@ -55,11 +63,36 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if match_animation_on: match_anim(delta)
 	elif force_based_on: force_based(delta)
+	elif proc_gen_on: 
+		calculate_com()
+		proc_gen(delta)
+	
+
+func proc_gen(delta: float):
+	var feet_center : Vector3 = Vector3.ZERO
+	for foot in feet:
+		feet_center += foot.global_position
+	feet_center = feet_center /2
+	var target_pos = Vector3(0, 1.2, 0) + Vector3(feet_center.x, 0, feet_center.z)
+	target_visual.global_position = target_pos
+	var force = Tools.hookes_law(target_pos - center_of_mass, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+	chest_bone.linear_velocity += force * delta
 
 func force_based(delta: float):
 	head_bone.linear_velocity += Vector3.UP * pull_force * delta
 	for b in feet:
 		b.linear_velocity += Vector3.DOWN * pull_force * delta
+
+func calculate_com():
+	var weighted_sum : Vector3 = Vector3.ZERO
+	var total_mass: float = 0.0
+	for b : PhysicalBone3D in physics_bones:
+		var mass = b.mass
+		var pos = b.global_position
+		weighted_sum += pos * mass
+		total_mass += mass
+	center_of_mass = weighted_sum / total_mass
+	com_visual.global_position = center_of_mass
 
 func match_anim(delta: float):
 	for b : PhysicalBone3D in physics_bones:

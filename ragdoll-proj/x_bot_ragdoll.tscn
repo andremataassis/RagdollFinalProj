@@ -3,6 +3,18 @@
 [ext_resource type="PackedScene" uid="uid://b2embruwss1hy" path="res://X Bot.fbx" id="1_d2opu"]
 [ext_resource type="Script" uid="uid://dmcgj6imggdy5" path="res://physics_animation.gd" id="2_06kot"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_06kot"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.36078432)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wlfmt"]
+transparency = 1
+albedo_color = Color(0, 1, 0, 0.36078432)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_06kot"]
 radius = 0.10986328
 height = 0.21972656
@@ -78,18 +90,34 @@ height = 0.44527847
 [sub_resource type="BoxShape3D" id="BoxShape3D_eaisn"]
 size = Vector3(0.10925293, 0.25039673, 0.049865723)
 
-[node name="X Bot" unique_id=820692954 node_paths=PackedStringArray("physical_bone_simulator_3d", "my_skeleton", "head_bone", "feet") instance=ExtResource("1_d2opu")]
+[node name="X Bot" unique_id=820692954 node_paths=PackedStringArray("physical_bone_simulator_3d", "my_skeleton", "head_bone", "feet", "com_visual", "target_visual", "chest_bone", "waist_bone") instance=ExtResource("1_d2opu")]
 script = ExtResource("2_06kot")
 physical_bone_simulator_3d = NodePath("Skeleton3D/PhysicalBoneSimulator3D")
 my_skeleton = NodePath("Skeleton3D")
+linear_spring_stiffness = 10.0
+linear_spring_damping = 5.0
 head_bone = NodePath("Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_Head")
 feet = [NodePath("Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_LeftFoot"), NodePath("Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_RightFoot")]
+com_visual = NodePath("Skeleton3D/COM")
+target_visual = NodePath("Skeleton3D/TargetChest")
+chest_bone = NodePath("Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_Spine2")
+waist_bone = NodePath("Skeleton3D/PhysicalBoneSimulator3D/Physical Bone mixamorig_Hips")
+softlimit_stiffness = 0.0
 
-[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Skeleton3D" parent_id_path=PackedInt32Array(790206515) index="2" unique_id=790170313]
+[node name="COM" type="MeshInstance3D" parent="Skeleton3D" parent_id_path=PackedInt32Array(790206515) index="2" unique_id=1497179961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9143493, 0, 0)
+material_override = SubResource("StandardMaterial3D_06kot")
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="TargetChest" type="MeshInstance3D" parent="Skeleton3D" parent_id_path=PackedInt32Array(790206515) index="3" unique_id=152359124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0101796, 0, 0)
+material_override = SubResource("StandardMaterial3D_wlfmt")
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="Skeleton3D" parent_id_path=PackedInt32Array(790206515) index="4" unique_id=790170313]
 
 [node name="Physical Bone mixamorig_Hips" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="0" unique_id=2018149456]
 transform = Transform3D(1, -1.2570102e-11, -1.950715e-09, -1.9507147e-09, -0.01290187, -0.9999168, -1.2598813e-11, 0.9999168, -0.01290187, -7.727503e-08, 1.0444065, 0.016184337)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.366507e-12, -0.0006197362, 0.0016659403)
 body_offset = Transform3D(1, -1.2570102e-11, -1.950715e-09, -1.950715e-09, 1.4956109e-05, -1.0000001, 1.2599278e-11, 1.0000001, 1.4956109e-05, -2.1245228e-12, 0.0016659498, 0.00061971135)
@@ -166,7 +194,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_Spine" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="1" unique_id=1664161466]
 transform = Transform3D(1, -8.526654e-14, 1.971756e-12, 8.526513e-14, 1, 7.1525574e-07, -1.971756e-12, -7.1525574e-07, 1, -8.901003e-08, 1.1469915, 0.016999258)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1732863e-08, -0.0024269808, -0.00014085395)
 body_offset = Transform3D(1, -4.950124e-07, 3.3378576e-08, 4.9454013e-07, 0.989132, -0.14703077, 3.9766224e-08, 0.14703077, 0.989132, -1.2929547e-08, 0.0023798943, 0.00049616396)
@@ -243,7 +270,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_Spine1" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="2" unique_id=1557716921]
 transform = Transform3D(1, 3.976795e-08, -4.945295e-07, -4.950019e-07, 0.14703201, -0.9891318, 3.3375912e-08, 0.9891318, 0.14703201, -2.0605299e-07, 1.242507, -0.004699002)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7797805e-07, 0.0069224974, 2.0865338e-05)
 body_offset = Transform3D(1, -4.8316906e-13, 1.0364154e-11, 1.0271783e-11, 5.364418e-07, -1.0000001, 4.7606363e-13, 1.0000001, 5.364418e-07, -1.7797805e-07, 2.0861626e-05, -0.0069224983)
@@ -319,11 +345,10 @@ shape = SubResource("CylinderShape3D_06kot")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_Spine2" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="3" unique_id=2134834265]
-transform = Transform3D(1, 2.5101693e-08, -5.6945385e-07, -5.682852e-07, 0.12149311, -0.9925923, 4.4268976e-08, 0.9925923, 0.12149311, 3.850942e-07, 1.3373431, -0.021800281)
-visible = false
+transform = Transform3D(1, 2.5101693e-08, -5.6945385e-07, -5.682852e-07, 0.12149311, -0.9925923, 4.4268976e-08, 0.9925923, 0.12149311, 4.04798e-07, 1.3373431, -0.021800281)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6542224e-07, 0.009971144, 0.0028637599)
-body_offset = Transform3D(1, -8.2067686e-13, -2.3906654e-11, -2.39182e-11, -4.991889e-07, -1, 8.277823e-13, 1, -4.991889e-07, 3.654223e-07, 0.0028637648, -0.009971142)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8512601e-07, 0.009971144, 0.0028637599)
+body_offset = Transform3D(1, -8.2067686e-13, -2.3906654e-11, -2.39182e-11, -4.991889e-07, -1, 8.277823e-13, 1, -4.991889e-07, 3.8512607e-07, 0.0028637648, -0.009971142)
 gravity_scale = 0.0
 bone_name = "mixamorig_Spine2"
 joint_constraints/x/linear_limit_enabled = true
@@ -396,11 +421,10 @@ shape = SubResource("CylinderShape3D_eaisn")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_Neck" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="4" unique_id=1254262987]
-transform = Transform3D(1, -4.2899023e-13, -1.1723933e-13, 4.2899018e-13, 1, -5.066395e-07, 1.1723955e-13, 5.066395e-07, 1, 1.0613577e-07, 1.5512124, -0.023622766)
-visible = false
+transform = Transform3D(1, -4.2899023e-13, -1.1723933e-13, 4.2899018e-13, 1, -5.066395e-07, 1.1723955e-13, 5.066395e-07, 1, 6.672822e-08, 1.5512124, -0.023622766)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.196049e-09, -0.04809651, -0.008422574)
-body_offset = Transform3D(1, -5.68262e-07, 4.4265427e-08, 5.6943037e-07, 0.99259216, -0.12149411, 2.5102976e-08, 0.12149411, 0.99259216, -3.5154642e-08, 0.04671693, 0.014203623)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.7603603e-08, -0.04809651, -0.008422574)
+body_offset = Transform3D(1, -5.68262e-07, 4.4265427e-08, 5.6943037e-07, 0.99259216, -0.12149411, 2.5102976e-08, 0.12149411, 0.99259216, -7.4562195e-08, 0.04671693, 0.014203623)
 gravity_scale = 0.0
 bone_name = "mixamorig_Neck"
 joint_constraints/x/linear_limit_enabled = true
@@ -473,11 +497,10 @@ shape = SubResource("CapsuleShape3D_t7cyf")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_Head" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="5" unique_id=258396748]
-transform = Transform3D(1, 6.408493e-14, -4.4008048e-13, 4.2899018e-13, 0.12186932, 0.9925462, 1.1723955e-13, -0.9925462, 0.12186932, 2.4035546e-07, 1.6112502, -0.0047647804)
-visible = false
+transform = Transform3D(1, 6.408493e-14, -4.4008048e-13, 4.2899018e-13, 0.12186932, 0.9925462, 1.1723955e-13, -0.9925462, 0.12186932, 2.7976301e-07, 1.6112502, -0.0047647804)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.319042e-08, 0.008895728, -0.013137452)
-body_offset = Transform3D(1, -1.13188904e-07, -5.5863177e-07, 5.6943037e-07, 0.24155456, 0.9703873, 2.5102976e-08, -0.9703873, 0.24155456, 6.685832e-08, 0.010599613, 0.011805713)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12597974e-07, 0.008895728, -0.013137452)
+body_offset = Transform3D(1, -1.13188904e-07, -5.5863177e-07, 5.6943037e-07, 0.24155456, 0.9703873, 2.5102976e-08, -0.9703873, 0.24155456, 1.0626587e-07, 0.010599613, 0.011805713)
 gravity_scale = 0.0
 bone_name = "mixamorig_Head"
 joint_constraints/x/linear_limit_enabled = true
@@ -550,11 +573,10 @@ shape = SubResource("SphereShape3D_r1lai")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_RightShoulder" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="6" unique_id=1050383217]
-transform = Transform3D(-0.20569633, 0.049483076, 0.97736406, -0.01019225, -0.99877495, 0.04842203, 0.9785628, -1.3048015e-06, 0.2059487, -0.045734074, 1.4432436, -0.03599596)
-visible = false
+transform = Transform3D(-0.20569634, 0.049483076, 0.97736406, -0.010192251, -0.99877495, 0.04842203, 0.97856283, -1.3039271e-06, 0.2059487, -0.045734074, 1.4432436, -0.03599596)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0027376045, -0.0026125931, 0.00074368267)
-body_offset = Transform3D(1, -9.490806e-07, 9.983778e-07, 9.983778e-07, -9.281234e-08, -1, 9.720645e-07, 1.0000001, -1.2668508e-07, -0.0027376078, 0.0007436797, 0.0026125908)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0027376048, -0.0026125931, 0.00074368267)
+body_offset = Transform3D(0.99999994, -9.499362e-07, 9.983778e-07, 9.983778e-07, -9.263226e-08, -1, 9.729958e-07, 1.0000001, -1.2668508e-07, -0.0027376078, 0.0007436797, 0.0026125908)
 gravity_scale = 0.0
 bone_name = "mixamorig_RightShoulder"
 joint_constraints/x/linear_limit_enabled = true
@@ -627,11 +649,10 @@ shape = SubResource("CapsuleShape3D_03xbj")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_RightArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="7" unique_id=468317156]
-transform = Transform3D(1, 3.1247792e-21, 1.2531331e-14, 0, 1, -2.4935733e-07, -1.2531331e-14, 2.4935733e-07, 1, -0.17196217, 1.4439299, -0.055204194)
-visible = false
+transform = Transform3D(1, 3.3716936e-21, 1.2531331e-14, 0, 1, -2.690611e-07, -1.2531331e-14, 2.690611e-07, 1, -0.17196217, 1.4439299, -0.055204194)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020334093, -0.0033168904, -0.00028065845)
-body_offset = Transform3D(-8.4768345e-08, -1.4783367e-07, 0.99999994, -1, 5.178154e-07, -1.3415647e-07, -5.5879354e-07, -1.0000001, -1.3621144e-07, 0.00028065965, 0.020334095, -0.0033168793)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020334093, -0.0033168904, -0.0002806584)
+body_offset = Transform3D(-8.4768345e-08, -1.281299e-07, 0.99999994, -1, 5.178154e-07, -1.3415648e-07, -5.5879354e-07, -1.0000001, -1.16507664e-07, 0.00028065965, 0.020334095, -0.0033168793)
 gravity_scale = 0.0
 bone_name = "mixamorig_RightArm"
 joint_constraints/x/linear_limit_enabled = true
@@ -704,11 +725,10 @@ shape = SubResource("CapsuleShape3D_ljt5m")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_RightForeArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="8" unique_id=301549408]
-transform = Transform3D(1, 3.1247792e-21, 1.2531331e-14, 0, 1, -2.4935733e-07, -1.2531331e-14, 2.4935733e-07, 1, -0.4309828, 1.4406517, -0.05548814)
-visible = false
+transform = Transform3D(1, 3.3716936e-21, 1.2531331e-14, 0, 1, -2.690611e-07, -1.2531331e-14, 2.690611e-07, 1, -0.4309828, 1.4406517, -0.05548814)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000939548, -3.850512e-05, 3.2634287e-06)
-body_offset = Transform3D(-8.4768345e-08, -1.4783367e-07, 0.99999994, -1, 5.178154e-07, -1.3415647e-07, -5.5879354e-07, -1.0000001, -1.3621144e-07, -3.2633543e-06, 0.000939548, -3.85046e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000939548, -3.850512e-05, 3.2634293e-06)
+body_offset = Transform3D(-8.4768345e-08, -1.281299e-07, 0.99999994, -1, 5.178154e-07, -1.3415648e-07, -5.5879354e-07, -1.0000001, -1.16507664e-07, -3.2633543e-06, 0.000939548, -3.85046e-05)
 gravity_scale = 0.0
 bone_name = "mixamorig_RightForeArm"
 joint_constraints/x/linear_limit_enabled = true
@@ -781,11 +801,11 @@ shape = SubResource("CapsuleShape3D_qdg8w")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="right_hand8" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="9" unique_id=428201527]
-transform = Transform3D(1, 3.1247792e-21, 1.2531331e-14, 0, 1, -2.4935733e-07, -1.2531331e-14, 2.4935733e-07, 1, -0.73241353, 1.4406195, -0.05628434)
+transform = Transform3D(1, 3.3716936e-21, 1.2531331e-14, 0, 1, -2.690611e-07, -1.2531331e-14, 2.690611e-07, 1, -0.73241353, 1.4406195, -0.05628434)
 visible = false
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01908189, -6.209654e-06, 0.00079966884)
-body_offset = Transform3D(-8.4768345e-08, -1.4783367e-07, 0.99999994, -1, 5.178154e-07, -1.3415647e-07, -5.5879354e-07, -1.0000001, -1.3621144e-07, -0.0007996671, 0.01908189, -6.198883e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01908189, -6.2096387e-06, 0.00079966884)
+body_offset = Transform3D(-8.4768345e-08, -1.281299e-07, 0.99999994, -1, 5.178154e-07, -1.3415648e-07, -5.5879354e-07, -1.0000001, -1.16507664e-07, -0.0007996671, 0.01908189, -6.198883e-06)
 gravity_scale = 0.0
 bone_name = "mixamorig_RightHand"
 joint_constraints/x/linear_limit_enabled = true
@@ -859,7 +879,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_LeftShoulder" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="10" unique_id=1444209418]
 transform = Transform3D(-0.20570664, -0.04946488, -0.9773628, 0.0101881735, -0.9987759, 0.048404295, -0.9785607, -4.5780962e-07, 0.2059588, 0.048452646, 1.4432552, -0.034097407)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00032196927, -0.0024647724, 0.0030042597)
 body_offset = Transform3D(1.0000001, -9.029577e-10, -2.9802322e-08, -8.940697e-08, 2.768291e-07, -1, -6.0642265e-09, 1, 3.932364e-07, 0.0003219694, 0.0030042604, 0.0024647713)
@@ -936,7 +955,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_LeftArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="11" unique_id=245927015]
 transform = Transform3D(1, -1.1254997e-11, 2.7900908e-14, 1.1254997e-11, 1, 1.4901161e-08, -2.7901076e-14, -1.4901161e-08, 1, 0.15378124, 1.4406137, -0.055482924)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0021529794, -5.9223606e-07, -1.8608557e-06)
 body_offset = Transform3D(8.9906996e-07, 4.167385e-07, -1, 1, -1.6614908e-06, 9.4082253e-07, -1.7695236e-06, -0.9999999, -3.8039616e-07, -1.8589199e-06, 0.0021529794, -5.9604645e-07)
@@ -1013,7 +1031,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_LeftForeArm" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="12" unique_id=872585789]
 transform = Transform3D(1, -1.1254997e-11, 2.7900908e-14, 1.1254997e-11, 1, 1.4901161e-08, -2.7901076e-14, -1.4901161e-08, 1, 0.4324321, 1.4406376, -0.05548585)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0023886263, -2.491052e-05, 1.3128696e-06)
 body_offset = Transform3D(8.9906996e-07, 4.167385e-07, -1, 1, -1.6614908e-06, 9.4082253e-07, -1.7695236e-06, -0.9999999, -3.8039616e-07, 1.3150275e-06, 0.0023886263, -2.4914742e-05)
@@ -1167,7 +1184,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_RightUpLeg" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="14" unique_id=994234010]
 transform = Transform3D(1, -9.872677e-06, 9.2566654e-07, 9.872689e-06, 1, -1.2908587e-05, -9.255391e-07, 1.2908597e-05, 1, -0.08141541, 0.96972656, -0.00039685995)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00066250825, 0.0055054217, -5.567526e-05)
 body_offset = Transform3D(-0.9999995, 1.0394962e-05, -9.1892593e-07, -1.04018245e-05, -0.99996936, 0.0078089703, -8.3772454e-07, 0.0078089684, 0.99996966, -0.00066256523, 0.005505681, 1.2681354e-05)
@@ -1244,7 +1260,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_RightLeg" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="15" unique_id=983856645]
 transform = Transform3D(-1, 1.8541963e-06, -5.121777e-06, -5.236532e-06, -0.06834925, 0.9976615, 1.4997904e-06, 0.99766153, 0.06834924, -0.082083166, 0.5290287, -0.012211835)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 0.99691665, -0.07845909, 0, 0.07845909, 0.99691665, -4.953674e-06, 0.015011989, 0.0035364255)
 joint_rotation = Vector3(0.07853986, 0, 0)
@@ -1321,11 +1336,10 @@ shape = SubResource("CapsuleShape3D_aclp1")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_RightFoot" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="16" unique_id=327083131]
-transform = Transform3D(0.9985307, -0.05378951, 0.0065688016, 0.053163245, 0.9958785, 0.07348233, -0.010494307, -0.07302513, 0.99727494, -0.082292475, 0.08738263, -0.014723318)
-visible = false
+transform = Transform3D(0.9985307, -0.05378952, 0.0065688044, 0.053163245, 0.9958786, 0.07348227, -0.010494307, -0.07302508, 0.9972749, -0.082292475, 0.08738263, -0.014723318)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00034236384, 0.0008280198, -0.012675919)
-body_offset = Transform3D(-0.9985302, 0.053790208, -0.006568841, -0.04172087, -0.68574446, 0.7266459, 0.034581885, 0.7258521, 0.686981, 0.00021405518, 0.009792998, 0.008095257)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0003423638, 0.0008280203, -0.012675919)
+body_offset = Transform3D(-0.9985302, 0.0537902, -0.0065688384, -0.04172087, -0.6857444, 0.7266459, 0.034581885, 0.7258521, 0.6869811, 0.00021405518, 0.009792998, 0.008095257)
 gravity_scale = 0.0
 bone_name = "mixamorig_RightFoot"
 joint_constraints/x/linear_limit_enabled = true
@@ -1399,7 +1413,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_LeftUpLeg" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="17" unique_id=1574698236]
 transform = Transform3D(1, -2.5468565e-09, -3.6058312e-09, 2.5468565e-09, 1, -1.3969839e-08, 3.6058312e-09, 1.3969839e-08, 1, 0.08207821, 0.9688194, 0.001276163)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.988468e-07, 0.006412241, -0.001728582)
 body_offset = Transform3D(-0.9999995, 5.463205e-07, 1.0630238e-08, -5.4622063e-07, -0.9999693, 0.0078190435, 1.490162e-08, 0.007819042, 0.9999696, -4.0233135e-07, 0.0064255595, 0.0016783918)
@@ -1476,7 +1489,6 @@ debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_LeftLeg" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="18" unique_id=725333922]
 transform = Transform3D(-1, -4.8000482e-05, -3.82467e-05, -3.4874465e-05, -0.068388626, 0.9976588, -5.0503746e-05, 0.9976587, 0.068388626, 0.082630314, 0.53860635, -0.014541655)
-visible = false
 joint_type = 5
 joint_offset = Transform3D(1, 0, 0, 0, 0.99691665, -0.0784591, 0, 0.0784591, 0.99691665, 0.0005521073, 0.018001422, -0.0058577224)
 joint_rotation = Vector3(0.07853987, 0, 0)
@@ -1553,11 +1565,10 @@ shape = SubResource("CapsuleShape3D_x6oy2")
 debug_color = Color(0.94509804, 0, 0, 1)
 
 [node name="Physical Bone mixamorig_LeftFoot" type="PhysicalBone3D" parent="Skeleton3D/PhysicalBoneSimulator3D" index="19" unique_id=192980668]
-transform = Transform3D(0.99794406, 0.0636453, -0.007555389, -0.062837064, 0.9947943, 0.08022312, 0.012621883, -0.07958341, 0.9967483, 0.08084086, 0.086860776, -0.02721927)
-visible = false
+transform = Transform3D(0.997944, 0.063645296, -0.0075553884, -0.06283706, 0.9947943, 0.08022312, 0.012621881, -0.07958341, 0.9967483, 0.08084086, 0.086860776, -0.02721927)
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012040545, 0.00052687124, -0.00018167253)
-body_offset = Transform3D(-0.9979436, -0.06364455, 0.0075553567, 0.049480423, -0.6901433, 0.72197926, -0.040735766, 0.72086847, 0.69187367, 0.0012364835, 0.0004352033, -0.00020506233)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0012040543, 0.0005268712, -0.00018167254)
+body_offset = Transform3D(-0.99794364, -0.06364456, 0.007555357, 0.049480427, -0.6901433, 0.72197926, -0.040735766, 0.72086847, 0.69187367, 0.0012364835, 0.0004352033, -0.00020506233)
 gravity_scale = 0.0
 bone_name = "mixamorig_LeftFoot"
 joint_constraints/x/linear_limit_enabled = true
