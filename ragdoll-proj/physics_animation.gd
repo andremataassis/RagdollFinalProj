@@ -34,8 +34,7 @@ var center_of_mass : Vector3 = Vector3.ZERO
 @export var knockout_point : float = 0.5
 @export var right_rc : RayCast3D
 @export var left_rc : RayCast3D
-var ko_d : bool = false	
-var standing : bool = true
+var ko_d : bool = false
 
 @export_group("Debug")
 @export var specific_bone_mode : bool = false
@@ -84,14 +83,16 @@ func proc_gen(delta: float):
 		feet_center += foot.global_position
 	feet_center = feet_center /2
 	
-	standing = left_rc.is_colliding() or right_rc.is_colliding()
-	
+	var left_foot_standing : bool = left_rc.is_colliding()
+	var right_foot_standing : bool = right_rc.is_colliding()
+	var standing = left_foot_standing and right_foot_standing
+	if !standing: print("fallen")
 	var target_chest_pos = Vector3(0, 1.3, 0) + Vector3(feet_center.x, 0, feet_center.z)
 	check_for_ko(target_chest_pos)
 	var chest_displacement = target_chest_pos - center_of_mass
 	var chest_force = Tools.hookes_law(chest_displacement, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
 	
-	if !standing: chest_bone.linear_velocity += chest_force * delta * Vector3(1, 0, 1)
+	if !standing: chest_bone.linear_velocity += chest_force * delta * 0.6 * Vector3(1, 0, 1)
 	else: chest_bone.linear_velocity += chest_force * delta
 	
 	var target_head_pos = chest_bone.global_position + Vector3(0, 0.3, 0)
@@ -103,8 +104,9 @@ func proc_gen(delta: float):
 	else: head_bone.linear_velocity = head_force * delta * 0.5
 	
 	#smart foot placement
-	if !standing:
-		var target_l_foot_pos = center_of_mass + Vector3(0, -0.9, 0) + waist_bone.basis.x * 0.2
+	var velocity_mod : Vector3 = chest_bone.linear_velocity if is_zero_approx(chest_bone.linear_velocity.length()) else Vector3(1, 1, 1)
+	if !left_foot_standing:
+		var target_l_foot_pos = Vector3(center_of_mass.x, left_foot_bone.global_position.y + 0.1, center_of_mass.z) + waist_bone.basis.x * 0.2 * velocity_mod
 		target_lf_vis.global_position = target_l_foot_pos
 		var leftfoot_displacement = target_l_foot_pos - left_foot_bone.global_position
 		var leftfoot_force = Tools.hookes_law(leftfoot_displacement, left_foot_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
@@ -114,8 +116,8 @@ func proc_gen(delta: float):
 		var leftfoot_rotdisp = target_l_foot_rot - left_foot_bone.rotation
 		var leftfoot_torque = Tools.hookes_law(leftfoot_rotdisp, left_foot_bone.angular_velocity, linear_spring_stiffness, linear_spring_damping)
 		left_foot_bone.angular_velocity += leftfoot_torque * delta
-		
-		var target_r_foot_pos = center_of_mass + Vector3(0, -0.9, 0) + waist_bone.basis.x * -0.2
+	if !right_foot_standing:
+		var target_r_foot_pos = Vector3(center_of_mass.x, right_foot_bone.global_position.y, center_of_mass.z) + waist_bone.basis.x * -0.2
 		target_rf_vis.global_position = target_r_foot_pos
 		var rightfoot_displacement = target_r_foot_pos - right_foot_bone.global_position
 		var rightfoot_force = Tools.hookes_law(rightfoot_displacement, right_foot_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
