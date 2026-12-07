@@ -15,7 +15,7 @@ var physics_bones : Array[PhysicalBone3D]
 
 @export_group("Force-Based Active Ragdoll")
 @export var force_based_on : bool = true
-@export var head_bone : PhysicalBone3D
+@export var top_bone : PhysicalBone3D
 @export var feet : Array[PhysicalBone3D]
 @export var pull_force = 200
 
@@ -24,10 +24,18 @@ var physics_bones : Array[PhysicalBone3D]
 var center_of_mass : Vector3 = Vector3.ZERO
 @export var com_visual : Node3D
 @export var target_visual : Node3D
+@export var target_rf_vis : Node3D
+@export var target_lf_vis : Node3D
 @export var chest_bone : PhysicalBone3D
 @export var waist_bone : PhysicalBone3D
+@export var head_bone : PhysicalBone3D
+@export var right_foot_bone : PhysicalBone3D
+@export var left_foot_bone : PhysicalBone3D
 @export var knockout_point : float = 0.5
-var ko_d : bool = false
+@export var right_rc : RayCast3D
+@export var left_rc : RayCast3D
+var ko_d : bool = false	
+var standing : bool = true
 
 @export_group("Debug")
 @export var specific_bone_mode : bool = false
@@ -75,12 +83,49 @@ func proc_gen(delta: float):
 	for foot in feet:
 		feet_center += foot.global_position
 	feet_center = feet_center /2
-	var target_pos = Vector3(0, 1.3, 0) + Vector3(feet_center.x, 0, feet_center.z)
-	target_visual.global_position = target_pos
-	check_for_ko(target_pos)
-	var displacement = target_pos - center_of_mass
-	var force = Tools.hookes_law(displacement, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
-	chest_bone.linear_velocity += force * delta
+	
+	standing = left_rc.is_colliding() or right_rc.is_colliding()
+	
+	var target_chest_pos = Vector3(0, 1.3, 0) + Vector3(feet_center.x, 0, feet_center.z)
+	check_for_ko(target_chest_pos)
+	var chest_displacement = target_chest_pos - center_of_mass
+	var chest_force = Tools.hookes_law(chest_displacement, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+	
+	if !standing: chest_bone.linear_velocity += chest_force * delta * Vector3(1, 0, 1)
+	else: chest_bone.linear_velocity += chest_force * delta
+	
+	var target_head_pos = chest_bone.global_position + Vector3(0, 0.3, 0)
+	target_visual.global_position = target_head_pos
+	var head_displacement = target_head_pos - head_bone.global_position
+	var head_force = Tools.hookes_law(head_displacement, head_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+	
+	if !standing: head_bone.linear_velocity = head_force * delta * 0.5 * Vector3(1, 0, 1)
+	else: head_bone.linear_velocity = head_force * delta * 0.5
+	
+	#smart foot placement
+	if !standing:
+		var target_l_foot_pos = center_of_mass + Vector3(0, -0.9, 0) + waist_bone.basis.x * 0.2
+		target_lf_vis.global_position = target_l_foot_pos
+		var leftfoot_displacement = target_l_foot_pos - left_foot_bone.global_position
+		var leftfoot_force = Tools.hookes_law(leftfoot_displacement, left_foot_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+		left_foot_bone.linear_velocity += leftfoot_force * delta * Vector3(1, 0, 1)
+		
+		var target_l_foot_rot = Vector3(0,0,0)
+		var leftfoot_rotdisp = target_l_foot_rot - left_foot_bone.rotation
+		var leftfoot_torque = Tools.hookes_law(leftfoot_rotdisp, left_foot_bone.angular_velocity, linear_spring_stiffness, linear_spring_damping)
+		left_foot_bone.angular_velocity += leftfoot_torque * delta
+		
+		var target_r_foot_pos = center_of_mass + Vector3(0, -0.9, 0) + waist_bone.basis.x * -0.2
+		target_rf_vis.global_position = target_r_foot_pos
+		var rightfoot_displacement = target_r_foot_pos - right_foot_bone.global_position
+		var rightfoot_force = Tools.hookes_law(rightfoot_displacement, right_foot_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
+		right_foot_bone.linear_velocity += rightfoot_force * delta * Vector3(1, 0, 1)
+		
+		var target_r_foot_rot = Vector3(0,0,0)
+		var rightfoot_rotdisp = target_r_foot_rot - right_foot_bone.rotation
+		var rightfoot_torque = Tools.hookes_law(rightfoot_rotdisp, right_foot_bone.angular_velocity, linear_spring_stiffness, linear_spring_damping)
+		right_foot_bone.angular_velocity += rightfoot_torque * delta
+		
 
 func check_for_ko(target_pos: Vector3):
 	var displacement = target_pos - center_of_mass
@@ -89,7 +134,7 @@ func check_for_ko(target_pos: Vector3):
 		ko_d = true
 
 func force_based(delta: float):
-	head_bone.linear_velocity += Vector3.UP * pull_force * delta
+	top_bone.linear_velocity += Vector3.UP * pull_force * delta
 	for b in feet:
 		b.linear_velocity += Vector3.DOWN * pull_force * delta
 

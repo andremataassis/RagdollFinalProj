@@ -501,6 +501,7 @@ target_skeleton = NodePath("../CharacterBody3D/X Bot/Skeleton3D")
 linear_spring_stiffness = 500.0
 linear_spring_damping = 50.0
 force_based_on = false
+knockout_point = 5.0
 softlimit_stiffness = 5.0
 softlimit_damping = 3.0
 
