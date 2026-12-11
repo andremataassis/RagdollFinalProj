@@ -1,0 +1,156 @@
+[gd_scene format=3 uid="uid://iuh7rmwbeap6"]
+
+[ext_resource type="Script" uid="uid://wcp83wpmvmx1" path="res://scripts/grab_objects.gd" id="1_dhojn"]
+[ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="2_iwkrv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i4q5v"]
+size = Vector3(15, 2, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dhojn"]
+size = Vector2(15, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwkrv"]
+size = Vector3(3.0761719, 4.338379, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dhojn"]
+size = Vector3(3.0761719, 4.338379, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_iwkrv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ig7tw"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ose2c"]
+material = SubResource("StandardMaterial3D_ig7tw")
+
+[node name="Node3D" type="Node3D" unique_id=660176765]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=179285934 groups=["not_grabbable"]]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1027195833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_i4q5v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1348382537]
+mesh = SubResource("PlaneMesh_dhojn")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1334215620 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06898594, 0.49483013, -4.78916)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=29095272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+mesh = SubResource("BoxMesh_iwkrv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1003103289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+shape = SubResource("BoxShape3D_dhojn")
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1091805845 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.069129705, -0.005, -4.5105715)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D3" unique_id=1834640150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+mesh = SubResource("BoxMesh_iwkrv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=25201283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+shape = SubResource("BoxShape3D_dhojn")
+
+[node name="StaticBody3D4" type="StaticBody3D" parent="." unique_id=28693972 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.069129705, -0.505, -4.135708)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D4" unique_id=2044140078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+mesh = SubResource("BoxMesh_iwkrv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D4" unique_id=2048272091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+shape = SubResource("BoxShape3D_dhojn")
+
+[node name="StaticBody3D7" type="StaticBody3D" parent="." unique_id=854461822 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.069129705, -2.0064998, -2.82771)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D7" unique_id=591520146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+mesh = SubResource("BoxMesh_iwkrv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D7" unique_id=1525715047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+shape = SubResource("BoxShape3D_dhojn")
+
+[node name="StaticBody3D6" type="StaticBody3D" parent="." unique_id=783614506 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.069129705, -1.5064996, -3.2606359)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D6" unique_id=486625558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+mesh = SubResource("BoxMesh_iwkrv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D6" unique_id=1504891264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+shape = SubResource("BoxShape3D_dhojn")
+
+[node name="StaticBody3D5" type="StaticBody3D" parent="." unique_id=1406347452 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06898594, -1.0066695, -3.677259)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D5" unique_id=2011325050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+mesh = SubResource("BoxMesh_iwkrv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D5" unique_id=1448533086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5383487, 0)
+shape = SubResource("BoxShape3D_dhojn")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1374643093]
+transform = Transform3D(1, 0, 0, 0, 0.99355763, -0.11332825, 0, 0.11332825, 0.99355763, 0, 1.6605167, 2.3398938)
+script = ExtResource("1_dhojn")
+
+[node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("2_iwkrv")]
+transform = Transform3D(-0.9582666, 0, -0.28587633, 0, 1, 0, 0.2858764, 0, -0.9582664, -1.0755002, 4.223172, -4.4243116)
+linear_spring_stiffness = 500.0
+linear_spring_damping = 50.0
+force_based_on = false
+specific_bone_mode = false
+softlimit_stiffness = 5.0
+softlimit_damping = 3.0
+
+[node name="X Bot3" parent="." unique_id=1801156928 instance=ExtResource("2_iwkrv")]
+transform = Transform3D(-0.9995668, 0, 0.029434945, 0, 1, 0, -0.02943495, 0, -0.9995665, 0.08731383, 4.223172, -3.2287378)
+linear_spring_stiffness = 500.0
+linear_spring_damping = 50.0
+force_based_on = false
+specific_bone_mode = false
+softlimit_stiffness = 5.0
+softlimit_damping = 3.0
+
+[node name="X Bot4" parent="." unique_id=1772890813 instance=ExtResource("2_iwkrv")]
+transform = Transform3D(-0.93155456, 0, 0.36360183, 0, 1, 0, -0.36360192, 0, -0.93155426, 1.0255041, 4.223172, -4.8885536)
+linear_spring_stiffness = 500.0
+linear_spring_damping = 50.0
+force_based_on = false
+specific_bone_mode = false
+softlimit_stiffness = 5.0
+softlimit_damping = 3.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1339830831]
+transform = Transform3D(1, 0, 0, 0, 0.8876837, 0.46045387, 0, -0.46045387, 0.8876837, -0.033680797, 8.08189, 5.303089)
+
+[node name="X Bot2" parent="." unique_id=939843443 instance=ExtResource("2_iwkrv")]
+transform = Transform3D(0.99969506, 0, -0.024699911, 0, 1, 0, 0.024699915, 0, 0.99969476, 0.10993075, 0.3511846, -0.2864257)
+linear_spring_stiffness = 500.0
+linear_spring_damping = 50.0
+force_based_on = false
+knockout_point = 0.9
+specific_bone_mode = false
+softlimit_stiffness = 5.0
+softlimit_damping = 3.0
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1256726906]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -0.11650729, 8.609275, -3.2496724)
+mass = 29.698
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1728669836]
+shape = SubResource("SphereShape3D_iwkrv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=70283675]
+mesh = SubResource("SphereMesh_ose2c")
