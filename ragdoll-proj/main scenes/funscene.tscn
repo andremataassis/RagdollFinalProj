@@ -107,27 +107,18 @@ script = ExtResource("1_dhojn")
 
 [node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("2_iwkrv")]
 transform = Transform3D(-0.9582666, 0, -0.28587633, 0, 1, 0, 0.2858764, 0, -0.9582664, -1.0755002, 4.223172, -4.4243116)
-linear_spring_stiffness = 500.0
-linear_spring_damping = 50.0
-force_based_on = false
 specific_bone_mode = false
 softlimit_stiffness = 5.0
 softlimit_damping = 3.0
 
 [node name="X Bot3" parent="." unique_id=1801156928 instance=ExtResource("2_iwkrv")]
 transform = Transform3D(-0.9995668, 0, 0.029434945, 0, 1, 0, -0.02943495, 0, -0.9995665, 0.08731383, 4.223172, -3.2287378)
-linear_spring_stiffness = 500.0
-linear_spring_damping = 50.0
-force_based_on = false
 specific_bone_mode = false
 softlimit_stiffness = 5.0
 softlimit_damping = 3.0
 
 [node name="X Bot4" parent="." unique_id=1772890813 instance=ExtResource("2_iwkrv")]
 transform = Transform3D(-0.93155456, 0, 0.36360183, 0, 1, 0, -0.36360192, 0, -0.93155426, 1.0255041, 4.223172, -4.8885536)
-linear_spring_stiffness = 500.0
-linear_spring_damping = 50.0
-force_based_on = false
 specific_bone_mode = false
 softlimit_stiffness = 5.0
 softlimit_damping = 3.0
@@ -137,9 +128,6 @@ transform = Transform3D(1, 0, 0, 0, 0.8876837, 0.46045387, 0, -0.46045387, 0.887
 
 [node name="X Bot2" parent="." unique_id=939843443 instance=ExtResource("2_iwkrv")]
 transform = Transform3D(0.99969506, 0, -0.024699911, 0, 1, 0, 0.024699915, 0, 0.99969476, 0.10993075, 0.3511846, -0.2864257)
-linear_spring_stiffness = 500.0
-linear_spring_damping = 50.0
-force_based_on = false
 knockout_point = 0.9
 specific_bone_mode = false
 softlimit_stiffness = 5.0
