@@ -42,8 +42,12 @@ mesh = SubResource("SphereMesh_g4v7s")
 [node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("2_snjq4")]
 transform = Transform3D(0.99897075, 0, -0.045362983, 0, 1, 0, 0.045362994, 0, 0.99897045, -0.754, 0.05250168, -0.667)
 specific_bone_mode = false
-softlimit_stiffness = 5.0
-softlimit_damping = 3.0
+visible_targetpos = true
+
+[node name="X Bot" parent="X Bot" unique_id=1642583163 instance=ExtResource("2_snjq4")]
+transform = Transform3D(-0.99930847, 0, 0.03718379, 0, 1, 0, -0.037183773, 0, -0.99930817, 0.0054864287, 0.05250168, 0.7316738)
+specific_bone_mode = false
+visible_targetpos = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
 transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)

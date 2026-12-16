@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cct4ocdk0sdte"]
+
+[ext_resource type="Script" uid="uid://wcp83wpmvmx1" path="res://scripts/grab_objects.gd" id="1_sayxx"]
+[ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="2_snjq4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5rev"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_b5rev")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ig7tw"]
+size = Vector3(15, 2, 15)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(15, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(3.0761719, 1, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0xm2m"]
+points = PackedVector3Array(-1.4881089, -0.5, -0.5, 1.5381, 0.4929748, 0.4929748, 1.4881089, 0.47657144, -0.5, -1.5381, 0.4929748, 0.4929748, 1.4881089, -0.5, 0.47657144, -1.4881089, -0.5, 0.47657144, -1.4881089, 0.47657144, -0.5, 1.4881089, -0.5, -0.5)
+
+[node name="Node3D" type="Node3D" unique_id=505615292]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1127699234]
+transform = Transform3D(1, 0, 0, 0, 0.9339567, 0.3573862, 0, -0.3573862, 0.9339567, -1.0885779, 1.7222803, 1.2697134)
+script = ExtResource("1_sayxx")
+
+[node name="Ball" type="RigidBody3D" parent="." unique_id=1847429409]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -3.1556332, 0.56464005, -0.667)
+mass = 29.698
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball" unique_id=500669654]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball" unique_id=327470800]
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("2_snjq4")]
+transform = Transform3D(0.99897075, 0, -0.045362983, 0, 1, 0, 0.045362994, 0, 0.99897045, -0.754, 0.05250168, -0.667)
+specific_bone_mode = false
+visible_targetpos = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=70123361]
+transform = Transform3D(1, 0, 0, 0, 0.88768363, 0.46045384, 0, -0.46045384, 0.88768363, -0.033680797, 5.24816, 5.303089)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=96806582 groups=["not_grabbable"]]
+collision_layer = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=716638685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1085185127]
+mesh = SubResource("PlaneMesh_g4v7s")
+
+[node name="Staircase1" type="StaticBody3D" parent="." unique_id=69332007 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0059538, 0.49483013, -2.8716094)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Staircase1" unique_id=1057588038]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Staircase1" unique_id=1079691123]
+shape = SubResource("ConvexPolygonShape3D_0xm2m")
+
+[node name="Staircase2" type="StaticBody3D" parent="." unique_id=580642027 groups=["not_grabbable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0059538, 0.06881547, -1.9010386)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Staircase2" unique_id=500999689]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Staircase2" unique_id=1844135341]
+shape = SubResource("ConvexPolygonShape3D_0xm2m")
