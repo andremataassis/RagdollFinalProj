@@ -24,7 +24,7 @@ class_name ActiveRagdoll
 @export var knockout_point : float = 0.5
 @export var right_rc : RayCast3D
 @export var left_rc : RayCast3D
-@export var facing_direction: Basis = Basis(Vector3.ZERO, 0)
+@export var facing_direction: Basis = Basis(Vector3.ZERO.normalized(), 0)
 @export var match_rotation_target: Node3D
 
 #Older attempt, not very interesting. Keep match_animation_on set to false unless you want to see it.
@@ -97,7 +97,7 @@ func punch(delta: float):
 	var hand_displacement = target_hand_pos - right_hand_bone.global_position
 	var hand_force = Tools.hookes_law(hand_displacement, right_hand_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
 	
-	right_hand_bone.linear_velocity += hand_force * delta * 8
+	right_hand_bone.linear_velocity += hand_force * delta * 0.8
 	
 
 func _physics_process(delta: float) -> void:
@@ -135,9 +135,10 @@ func proc_gen(delta: float):
 	var chest_force = Tools.hookes_law(chest_displacement, waist_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
 	
 	#facing direction
-	if match_rotation_target != null: facing_direction = match_rotation_target.basis.inverse()
-	var torque = calculate_angular_force_to_target(facing_direction, chest_bone)
-	chest_bone.angular_velocity += torque * delta * 40
+	if match_rotation_target != null: 
+		facing_direction = match_rotation_target.global_basis.orthonormalized()
+		var torque = calculate_angular_force_to_target(facing_direction, chest_bone)
+		chest_bone.angular_velocity += torque * delta * 100
 	
 	# Apply chest force with strength based on whether ragdoll is standing or not
 	if !standing: chest_bone.linear_velocity += chest_force * delta * 0.6 * Vector3(1, 0, 1)
@@ -189,8 +190,20 @@ func calculate_linear_force_to_target(target_pos: Vector3, bone: PhysicalBone3D)
 	return Tools.hookes_law(displacement, bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
 	
 func calculate_angular_force_to_target(target_rot: Basis, bone: PhysicalBone3D) -> Vector3:
-	var displacement = target_rot * bone.basis.inverse()
-	return Tools.hookes_law(displacement.get_euler(), bone.angular_velocity, angular_spring_stiffness, angular_spring_damping)
+	var target_ortho := target_rot.orthonormalized()
+	var current_ortho := bone.global_basis.orthonormalized()
+	
+	var displacement: Basis = target_ortho * current_ortho.inverse()
+	var q: Quaternion = displacement.get_rotation_quaternion()
+	#enforces shortest path
+	if q.w < 0.0:
+		q = -q
+	var angular_displacement := Vector3.ZERO
+	var angle: float = q.get_angle()
+	if angle > 0.0001: # Guard against zero-division inside get_axis() when already aligned
+		angular_displacement = q.get_axis() * angle
+	
+	return Tools.hookes_law(angular_displacement, bone.angular_velocity, angular_spring_stiffness, angular_spring_damping)
 
 # Calculates center of mass
 func calculate_com():

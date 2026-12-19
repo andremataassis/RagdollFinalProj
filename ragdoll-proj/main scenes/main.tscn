@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cct4ocdk0sdte"]
 
 [ext_resource type="Script" uid="uid://wcp83wpmvmx1" path="res://scripts/grab_objects.gd" id="1_sayxx"]
+[ext_resource type="Script" uid="uid://02m0b0cql0bv" path="res://main scenes/player.gd" id="1_snjq4"]
 [ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="2_snjq4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sayxx"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 
@@ -23,10 +26,22 @@ size = Vector3(3.0761719, 1, 1)
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0xm2m"]
 points = PackedVector3Array(-1.4881089, -0.5, -0.5, 1.5381, 0.4929748, 0.4929748, 1.4881089, 0.47657144, -0.5, -1.5381, 0.4929748, 0.4929748, 1.4881089, -0.5, 0.47657144, -1.4881089, -0.5, 0.47657144, -1.4881089, 0.47657144, -0.5, 1.4881089, -0.5, -0.5)
 
+[sub_resource type="Texture2DRD" id="Texture2DRD_a60it"]
+
 [node name="Node3D" type="Node3D" unique_id=505615292]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1127699234]
-transform = Transform3D(1, 0, 0, 0, 0.9339567, 0.3573862, 0, -0.3573862, 0.9339567, -1.0885779, 1.7222803, 1.2697134)
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2089779590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1717405)
+script = ExtResource("1_snjq4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=525448398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0233535, 0)
+shape = SubResource("CapsuleShape3D_sayxx")
+
+[node name="Head" type="Node3D" parent="CharacterBody3D" unique_id=491845458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4235854, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=1127699234]
 script = ExtResource("1_sayxx")
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=1847429409]
@@ -41,11 +56,6 @@ mesh = SubResource("SphereMesh_g4v7s")
 
 [node name="X Bot" parent="." unique_id=820692954 instance=ExtResource("2_snjq4")]
 transform = Transform3D(0.99897075, 0, -0.045362983, 0, 1, 0, 0.045362994, 0, 0.99897045, -0.754, 0.05250168, -0.667)
-specific_bone_mode = false
-visible_targetpos = true
-
-[node name="X Bot" parent="X Bot" unique_id=1642583163 instance=ExtResource("2_snjq4")]
-transform = Transform3D(-0.99930847, 0, 0.03718379, 0, 1, 0, -0.037183773, 0, -0.99930817, 0.0054864287, 0.05250168, 0.7316738)
 specific_bone_mode = false
 visible_targetpos = true
 
@@ -79,3 +89,27 @@ mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Staircase2" unique_id=1844135341]
 shape = SubResource("ConvexPolygonShape3D_0xm2m")
+
+[node name="Control" type="Control" parent="." unique_id=1553202927]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 22
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=760453640]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("Texture2DRD_a60it")
