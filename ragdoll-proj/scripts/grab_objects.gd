@@ -2,10 +2,10 @@ extends Camera3D
 
 @export var grab_distance: float = 8.0
 var grabbed_object: Node3D = null
-@export var linear_spring_stiffness: float = 100
-@export var linear_spring_damping: float = 10
+@export var linear_spring_stiffness: float = 80
+@export var linear_spring_damping: float = 30
 @export var grab_distance_max: float = 2
-@export var grab_distance_min: float = 1
+@export var grab_distance_min: float = 1.3
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -36,7 +36,7 @@ func try_grab_object():
 		var collider = result["collider"]
 		if collider is Node3D and not collider.is_in_group("not_grabbable"):
 			grabbed_object = collider
-			grab_distance = global_transform.origin.distance_to(result["position"])
+			grab_distance = clamp(global_transform.origin.distance_to(result["position"]), grab_distance_min, grab_distance_max)
 			
 			if grabbed_object is PhysicalBone3D:
 				var simulator = grabbed_object.get_parent()
