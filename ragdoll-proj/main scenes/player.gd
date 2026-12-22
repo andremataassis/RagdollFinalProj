@@ -27,7 +27,7 @@ func _input(event: InputEvent) -> void:
 func punch():
 	if look_cast.is_colliding():
 		var colliding_object = look_cast.get_collider()
-		if colliding_object is PhysicalBone3D:
+		if colliding_object is PhysicalBone3D or colliding_object is RigidBody3D:
 			colliding_object.apply_impulse(-head.global_transform.basis.z * 43)
 
 func _physics_process(delta: float) -> void:
@@ -40,7 +40,6 @@ func _physics_process(delta: float) -> void:
 		velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "up", "down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:

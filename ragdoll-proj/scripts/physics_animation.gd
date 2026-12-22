@@ -140,8 +140,8 @@ func proc_gen(delta: float):
 	var head_force = calculate_linear_force_to_target(target_head_pos, head_bone)
 	
 	# Apply head force with strength based on whether ragdoll is standing or not
-	if !standing: head_bone.linear_velocity = head_force * delta * 0.5 * Vector3(1, 0, 1)
-	else: head_bone.linear_velocity = head_force * delta * 0.5
+	if !standing: head_bone.linear_velocity += head_force * delta * 0.5 * Vector3(1, 0, 1)
+	else: head_bone.linear_velocity += head_force * delta * 0.5
 	
 	#smart foot placement, only triggered if feet aren't touching the floor
 	if !left_foot_standing:

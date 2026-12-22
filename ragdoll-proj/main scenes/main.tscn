@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://wcp83wpmvmx1" path="res://scripts/grab_objects.gd" id="1_sayxx"]
 [ext_resource type="Script" uid="uid://02m0b0cql0bv" path="res://main scenes/player.gd" id="1_snjq4"]
 [ext_resource type="PackedScene" uid="uid://bncq2q5kn6qdj" path="res://x_bot_ragdoll.tscn" id="2_snjq4"]
+[ext_resource type="Texture2D" uid="uid://bw8btorucnkec" path="res://hand.png" id="4_xjqfi"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sayxx"]
 
@@ -127,3 +128,22 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("Texture2DRD_a60it")
+
+[node name="RightHand" type="TextureRect" parent="Control" unique_id=853639309]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 391.0
+offset_right = 928.9126
+offset_bottom = 722.0
+texture = ExtResource("4_xjqfi")
+expand_mode = 1
+
+[node name="LeftHand" type="TextureRect" parent="Control" unique_id=92924520]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 388.0
+offset_right = 582.9126
+offset_bottom = 719.0
+texture = ExtResource("4_xjqfi")
+expand_mode = 1
+flip_h = true
