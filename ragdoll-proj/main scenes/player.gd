@@ -4,6 +4,10 @@ const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 var mouse_sensitivity : float = 0.002
 @onready var head = $Head
+@onready var look_cast : RayCast3D = $Head/Camera3D/RayCast3D
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -16,7 +20,15 @@ func _input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89.0), deg_to_rad(89.0))
+	
+	if event.is_action_pressed("punch"):
+		punch()
 
+func punch():
+	if look_cast.is_colliding():
+		var colliding_object = look_cast.get_collider()
+		if colliding_object is PhysicalBone3D:
+			colliding_object.apply_impulse(-head.global_transform.basis.z * 43)
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

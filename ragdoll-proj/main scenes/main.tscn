@@ -6,6 +6,12 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sayxx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kiuk"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_snjq4"]
+material = SubResource("StandardMaterial3D_2kiuk")
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b5rev"]
@@ -43,6 +49,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4235854, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D/Head" unique_id=1127699234]
 script = ExtResource("1_sayxx")
+
+[node name="RayCast3D" type="RayCast3D" parent="CharacterBody3D/Head/Camera3D" unique_id=1124669433]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -0.43065786)
+target_position = Vector3(1, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=1101496849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.024486, 0)
+mesh = SubResource("CapsuleMesh_snjq4")
 
 [node name="Ball" type="RigidBody3D" parent="." unique_id=1847429409]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.9887565, 0.14953531, 0, -0.14953536, 0.9887561, -3.1556332, 0.56464005, -0.667)

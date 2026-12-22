@@ -4,23 +4,23 @@ extends Camera3D
 var grabbed_object: Node3D = null
 @export var linear_spring_stiffness: float = 100
 @export var linear_spring_damping: float = 10
+@export var grab_distance_max: float = 2
+@export var grab_distance_min: float = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
-		if event.pressed:
+	if Input.is_action_just_pressed("grab"):
 			try_grab_object()
-		else:
+	elif Input.is_action_just_released("grab"):
 			release_object()
-	if event is InputEventMouseButton and event.is_pressed():
-		match event.button_index:
-			MOUSE_BUTTON_WHEEL_UP:
-				grab_distance += 0.1
-			MOUSE_BUTTON_WHEEL_DOWN:
-				grab_distance -= 0.1
+	if Input.is_action_pressed("grab"):
+		if event.is_action("increase_hold"):
+				grab_distance = clamp(grab_distance + 0.1, grab_distance_min, grab_distance_max)
+		elif event.is_action("decrease_hold"):
+				grab_distance = clamp(grab_distance - 0.1, grab_distance_min, grab_distance_max)
 			
 func try_grab_object():
 	var mouse_pos: Vector2 = get_viewport().get_mouse_position()

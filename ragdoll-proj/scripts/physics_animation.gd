@@ -88,17 +88,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_C): ko_d = false
-	if Input.is_action_just_pressed("punch"): punch(delta)
 	pass
-
-func punch(delta: float):
-	var target_hand_pos = chest_bone.global_position + chest_bone.basis.y * 0.6
-	target_hand_vis.global_position = target_hand_pos
-	var hand_displacement = target_hand_pos - right_hand_bone.global_position
-	var hand_force = Tools.hookes_law(hand_displacement, right_hand_bone.linear_velocity, linear_spring_stiffness, linear_spring_damping)
-	
-	right_hand_bone.linear_velocity += hand_force * delta * 0.8
-	
 
 func _physics_process(delta: float) -> void:
 	if match_animation_on: match_anim(delta)
